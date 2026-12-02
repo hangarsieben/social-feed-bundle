@@ -91,7 +91,7 @@ class InstagramClient
     /**
      * Get the data from Instagram.
      */
-    public function getData(string $url, array $query = [], int $socialFeedId = null, bool $cache = true): ?array
+    public function getData(string $url, array $query = [], ?int $socialFeedId = null, bool $cache = true): ?array
     {
         if (!$cache) {
             $this->cache->purge($this->cache->getCacheDir($socialFeedId));
@@ -135,7 +135,7 @@ class InstagramClient
     /**
      * Get the media data.
      */
-    public function getMediaData(string $accessToken, int $socialFeedId = null, int $numberPosts, bool $cache = true, ?string $instagramUserId = null): ?array
+    public function getMediaData(string $accessToken, ?int $socialFeedId, int $numberPosts, bool $cache = true, ?string $instagramUserId = null): ?array
     {
         // Unified login: the token belongs to a (system) user, so the Instagram account must be addressed by its ID
         $url = null !== $instagramUserId && '' !== $instagramUserId
@@ -152,7 +152,7 @@ class InstagramClient
     /**
      * Get the user data.
      */
-    public function getUserData(string $accessToken, int $socialFeedId = null, bool $cache = true, ?string $instagramUserId = null): ?array
+    public function getUserData(string $accessToken, ?int $socialFeedId = null, bool $cache = true, ?string $instagramUserId = null): ?array
     {
         $url = null !== $instagramUserId && '' !== $instagramUserId
             ? self::GRAPH_FACEBOOK_URL.'/'.rawurlencode($instagramUserId)
@@ -167,7 +167,7 @@ class InstagramClient
     /**
      * Get the user image.
      */
-    public function getUserImage(string $accessToken, int $socialFeedId = null, bool $cache = true): ?array
+    public function getUserImage(string $accessToken, ?int $socialFeedId = null, bool $cache = true): ?array
     {
         // not supported by instagram
         return $this->getData('https://graph.instagram.com/me/picture', [
@@ -230,7 +230,7 @@ class InstagramClient
     /**
      * Get the tags (mentions).
      */
-    public function getTags(string $accessToken, int $userId = null, bool $cache = true): ?array
+    public function getTags(string $accessToken, ?int $userId = null, bool $cache = true): ?array
     {
         return $this->getData('https://graph.instagram.com/'.$userId.'/tags', [
             'access_token' => $accessToken,
@@ -460,7 +460,7 @@ class InstagramClient
     /**
      * Get the cache client.
      */
-    private function getCachedClient(int $moduleId = null): Client
+    private function getCachedClient(?int $moduleId = null): Client
     {
         static $clients = [];
 
